@@ -1,0 +1,111 @@
+ /*    You are developing a Hospital Patient Management System. The system maintains two collections:
+
+Patients:
+PatientID
+PatientName
+DoctorID
+
+Doctors:
+DoctorID
+DoctorName
+Specialization
+
+Write LINQ queries to:
+(a) Perform a join between Patients and Doctors and display each patient's name along with the doctor's name and specialization.
+(b) Group patients by doctor specialization and display the specialization along with the number of patients assigned to each specialization.              */  
+
+
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Patient
+{
+    public int PatientID { get; set; }
+    public string PatientName { get; set; }
+    public int DoctorID { get; set; }
+
+    public Patient(int id, string name, int did)
+    {
+        PatientID = id;
+        PatientName = name;
+        DoctorID = did;
+    }
+}
+
+class Doctor
+{
+    public int DoctorID { get; set; }
+    public string DoctorName { get; set; }
+    public string Specialization { get; set; }
+
+    public Doctor(int id, string name, string spec)
+    {
+        DoctorID = id;
+        DoctorName = name;
+        Specialization = spec;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        List<Patient> patients = new List<Patient>
+        {
+            new Patient(1, "Rahim", 101),
+            new Patient(2, "Karim", 102),
+            new Patient(3, "Hasan", 101),
+            new Patient(4, "Rafi", 103),
+            new Patient(5, "Sabbir", 102)
+        };
+
+        List<Doctor> doctors = new List<Doctor>
+        {
+            new Doctor(101, "Dr. Ahmed", "Cardiologist"),
+            new Doctor(102, "Dr. Rahman", "Neurologist"),
+            new Doctor(103, "Dr. Karim", "Cardiologist")
+        };
+
+        
+        var result = from p in patients
+                     join d in doctors
+                     on p.DoctorID equals d.DoctorID
+                     select new
+                     {
+                         PatientName = p.PatientName,
+                         DoctorName = d.DoctorName,
+                         Specialization = d.Specialization
+                     };
+
+        Console.WriteLine("Patient and Doctor Information:");
+
+        foreach (var item in result)
+        {
+            Console.WriteLine(item.PatientName + " - " +
+                item.DoctorName + " - " + item.Specialization);
+        }
+
+     
+        var groupResult = from p in patients
+                          join d in doctors
+                          on p.DoctorID equals d.DoctorID
+                          group p by d.Specialization into g
+                          select new
+                          {
+                              Specialization = g.Key,
+                              TotalPatients = g.Count()
+                          };
+
+        Console.WriteLine("\nPatients by Specialization:");
+
+        foreach (var item in groupResult)
+        {
+            Console.WriteLine(item.Specialization + " - " +
+                item.TotalPatients);
+        }
+    }
+}
+
