@@ -1,0 +1,137 @@
+/* A large company wants to build a system to manage its structure.
+Company Details:
+Has a Name (string).
+Has many Branches.
+Branch Details:
+Has a Name (string) and Location (string).
+Has exactly one Manager.
+Has many Employees.
+Manager and Employee Details:
+Each has a Name (string), Salary(int) and ID (int).
+ Tasks: Design the following classes with the specified properties:
+Company: Name, Headquarters, Branches
+Branch: Name, Location, Manager, Employees
+Manager: Name, ID, Salary
+Employee: Name, ID, Salary
+Write constructors for each class that initialize all of its properties
+Write one method in the Company class that uses LINQ to print the names of all branches where the manager’s salary is more than 50,000.   */
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+namespace practice_lab_task_7
+{
+class Manager
+{
+	public string Name { get; set; }
+	public int ID { get; set; }
+	public int Salary { get; set; }
+
+	public Manager(string n, int i, int s)
+	{
+		Name = n;
+		ID= i;
+		Salary = s;
+	}
+}
+
+class Employee
+{
+	public string Name { get; set; }
+	public int ID { get; set; }
+	public int Salary { get; set; }
+
+	public Employee(string n, int i, int s)
+	{
+		Name = n;
+		ID= i;
+		Salary = s;
+	}
+}
+
+class Branch
+{
+	public string Name { get; set; }
+	public string Location { get; set; }
+	public Manager Manager { get; set; }
+	public List<Employee> E {get; set ;} = new List<Employee>();
+
+	public Branch(string N, string L, Manager M, List<Employee> Em)
+	{
+		Name = N;
+		Location = L;
+		Manager = M;
+		E = Em;
+	}
+
+}
+
+class Company
+{
+	public string Name { get; set; }
+	public string Headquarters { get; set; }
+	public List<Branch> B {get; set ;} = new List<Branch>();
+
+	public Company(string N, string H, List<Branch> Br)
+	{
+		Name = N;
+		Headquarters = H;
+		B= Br;
+	}
+	public void Show_Branch()
+    {
+      var result = B.Where(b => b.Manager.Salary > 50000);
+
+    foreach (var b in result)
+    {
+        Console.WriteLine("\nBranch Name: " + b.Name);
+        Console.WriteLine("Location: " + b.Location);
+
+        Console.WriteLine("\nManager Information:");
+        Console.WriteLine("Name: " + b.Manager.Name);
+        Console.WriteLine("ID: " + b.Manager.ID);
+        Console.WriteLine("Salary: " + b.Manager.Salary);
+
+        Console.WriteLine("\nEmployee Information:");
+
+        foreach (var e in b.E)
+        {
+            Console.WriteLine("Name: " + e.Name);
+            Console.WriteLine("ID: " + e.ID);
+            Console.WriteLine("Salary: " + e.Salary);
+        }
+    }
+}   
+	
+	
+}
+
+         
+
+
+class program
+{
+	static void Main()
+	{
+		Manager M1= new Manager("Emon", 1, 100000);
+		Manager M2= new Manager("Rifat", 2, 50000);
+
+		Employee E1 = new Employee("Jawad", 10, 30000);
+		Employee E2 = new Employee("Sabbir", 11, 2000);
+
+	   
+		Branch B1 = new Branch("bangladesh Bank Dhaka  ", "Uttara", M1, new List<Employee> {E1, E2 } );
+		Branch B2 = new Branch("bangladesh Bank Dhaka  ", "Uttara", M1, new List<Employee>{E1} );
+   
+
+
+      Company c1 = new Company("Brac Bank ", "Dhaka ", new List<Branch> {B1, B2});
+      
+      c1.Show_Branch();
+      
+     
+	}
+}
+
+}
