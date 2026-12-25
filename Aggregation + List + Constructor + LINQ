@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+using System.Linq ;
+
+class teacher
+{
+	public string name {get ; set;}
+	public int E_ID { get ; set ; }
+	public string desig { get; set ; }
+
+	public teacher (string n, int i, string d)
+	{
+		name = n;
+		E_ID = i ;
+		desig = d;
+	}
+}
+
+class depertment
+{
+	public string D_name {get ; set ; }
+	public List<teacher> t = new List<teacher>();
+
+	public depertment(string n, List<teacher> x)
+	{
+		D_name = n;
+		t = x;
+	}
+}
+
+class program
+{
+	static void Main()
+	{
+		List<teacher> t = new List<teacher>
+		{
+			new teacher ("Emon ", 24103076, "Teacher science  "),
+			new teacher ("Ifti ", 24103056, "Teacher commerce"),
+			new teacher ("sabbir ", 24103049, "Teacher history ")
+		};
+
+		depertment  d = new depertment ("CSE ", t );
+		List<teacher> assistant = t.ToList();
+		foreach (teacher x in assistant)
+		{
+			Console.WriteLine(x.name + " " + x.E_ID + " " + x.desig);
+		}
+
+	}
+
+
+
+
+
+
+}
