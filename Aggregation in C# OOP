@@ -1,0 +1,75 @@
+using System;
+using System.Collections.Generic;
+
+class Book
+{
+    public string Title { get; set; }
+    public string Author { get; set; }
+    public string ISBN { get; set; }
+
+    public Book(string title, string author, string isbn)
+    {
+        Title = title;
+        Author = author;
+        ISBN = isbn;
+    }
+}
+
+class Library
+{
+    public string Name { get; set; }
+    public List<Book> Books = new List<Book>();
+
+    public Library(string name)
+    {
+        Name = name;
+    }
+
+    public void AddBook(Book book)
+    {
+        Books.Add(book);
+    }
+
+    public void RemoveBook(Book book)
+    {
+        Books.Remove(book);
+    }
+
+    public void DisplayBooks()
+    {
+        Console.WriteLine("Library: " + Name);
+
+        foreach (Book book in Books)
+        {
+            Console.WriteLine(book.Title + " - " + book.Author);
+        }
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Book b1 = new Book("C# Programming", "John", "101");
+        Book b2 = new Book("Java Programming", "Smith", "102");
+
+        Library l1 = new Library("Central Library");
+        Library l2 = new Library("City Library");
+
+        l1.AddBook(b1);
+        l1.AddBook(b2);
+
+        l2.AddBook(b1);
+
+        l1.DisplayBooks();
+
+        Console.WriteLine("\nAfter Removing Book:");
+
+        l1.RemoveBook(b1);
+
+        l1.DisplayBooks();
+
+        Console.WriteLine("\nBook still exists: " + b1.Title);
+        l2.DisplayBooks();
+    }
+}
