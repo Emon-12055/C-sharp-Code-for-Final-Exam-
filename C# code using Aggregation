@@ -1,0 +1,44 @@
+
+using System;
+using System.Collections.Generic;
+
+class Department
+{
+    public string DepartmentName { get; set; }
+    public string Head { get; set; }
+
+    public Department(string n, string h)
+    {
+        DepartmentName = n;
+        Head = h;
+    }
+}
+
+class University
+{
+    public List<Department> D = new List<Department>();
+
+    public void Display()
+    {
+        foreach (Department d in D)
+        {
+            Console.WriteLine("Department Name: " + d.DepartmentName);
+            Console.WriteLine("Department Head: " + d.Head);
+            Console.WriteLine();
+        }
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        University u = new University();
+
+        u.D.Add(new Department("CSE", "Rahim"));
+        u.D.Add(new Department("EEE", "Karim"));
+        u.D.Add(new Department("Physics", "Hasan"));
+
+        u.Display();
+    }
+}
