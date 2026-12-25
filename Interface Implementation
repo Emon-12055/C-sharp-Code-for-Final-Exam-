@@ -1,0 +1,54 @@
+
+using System;
+
+interface IStudentEvaluation
+{
+    void CalculateGrade();
+    void CheckAttendance();
+}
+
+class RegularStudent : IStudentEvaluation
+{
+    public void CalculateGrade()
+    {
+        Console.WriteLine("Grade calculated based on exams and assignments.");
+    }
+
+    public void CheckAttendance()
+    {
+        Console.WriteLine("Attendance must be at least 75%.");
+    }
+}
+
+class OnlineStudent : IStudentEvaluation
+{
+    public void CalculateGrade()
+    {
+        Console.WriteLine("Grade calculated based on online exams and projects.");
+    }
+
+    public void CheckAttendance()
+    {
+        Console.WriteLine("Attendance is measured through online participation.");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        RegularStudent r = new RegularStudent();
+
+        Console.WriteLine("Regular Student:");
+        r.CalculateGrade();
+        r.CheckAttendance();
+
+        Console.WriteLine();
+
+        OnlineStudent o = new OnlineStudent();
+
+        Console.WriteLine("Online Student:");
+        o.CalculateGrade();
+        o.CheckAttendance();
+    }
+}
